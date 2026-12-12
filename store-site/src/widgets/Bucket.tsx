@@ -1,0 +1,24 @@
+"use client";
+import { useAppSelector } from "@/store/hooks";
+import { selectAllItems } from "@/store/reducers/bucket";
+import Link from "next/link";
+
+export const Bucket = () => {
+  const bucketSize = useAppSelector(selectAllItems)
+    .values()
+    .reduce((acc, cur) => acc + cur, 0);
+  const href = "/bucket";
+
+  return (
+    <div className=" relative p-2 hover:bg-gray-300 active:bg-gray-500 rounded-sm">
+      <Link href={href}>
+        <div className="w-full flex justify-end absolute bottom-0 right-0">
+          {bucketSize > 0 && (
+            <div className="bg-blue-500 text-white px-1 rounded-xl">!</div>
+          )}
+        </div>
+        <img src="/Cart.png" width={32} />
+      </Link>
+    </div>
+  );
+};
