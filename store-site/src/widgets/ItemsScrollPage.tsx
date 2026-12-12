@@ -1,5 +1,5 @@
 "use client";
-import React, { use } from "react";
+import React from "react";
 import ItemDemo, { ItemDemoProps } from "./ItemDemo";
 import { useRouter } from "next/navigation";
 import { Item } from "@/data/Item";
@@ -48,7 +48,7 @@ export const RemovableItemBatch = (
       _,
     ) => {
       const item_id = Number(item.itemUrl.split("/")[2]);
-      dispatch(removeItem({ item_id: item_id }));
+      dispatch(removeItem(item_id));
       router.refresh();
     };
     const totalProps = {

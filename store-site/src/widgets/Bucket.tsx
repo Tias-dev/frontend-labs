@@ -4,9 +4,11 @@ import { selectAllItems } from "@/store/reducers/bucket";
 import Link from "next/link";
 
 export const Bucket = () => {
-  const bucketSize = useAppSelector(selectAllItems)
-    .values()
-    .reduce((acc, cur) => acc + cur, 0);
+  console.log("Items: ", useAppSelector(selectAllItems));
+  const bucketSize = Object.values(useAppSelector(selectAllItems)).reduce(
+    (acc, cur) => acc + cur,
+    0,
+  );
   const href = "/bucket";
 
   return (

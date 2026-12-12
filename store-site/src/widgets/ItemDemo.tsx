@@ -23,15 +23,19 @@ const ItemDemo = (props: ItemDemoProps) => {
   const dispatch = useAppDispatch();
   const onClick: React.ComponentProps<"button">["onClick"] = async (_) => {
     const id = Number(itemUrl.split("/")[2]);
-    dispatch(addItem({ item_id: id }));
+    dispatch(addItem(id));
     AddItemToUserBucket(id);
   };
   return (
-    <div className="bg-white px-2 py-3 hover:bg-gray-100 active:bg-gray-500 rounded-xl">
+    <div className="px-2 py-3 hover:bg-gray-100 active:bg-gray-500 rounded-xl">
       <Link href={itemUrl} className="m-5">
-        {photoUrl !== undefined && (
-          <img src={photoUrl} alt={name} className="mx-auto size-54" />
-        )}
+        {
+          <img
+            src={(photoUrl !== undefined && photoUrl) || "/file.svg"}
+            alt={name}
+            className="mx-auto size-54"
+          />
+        }
       </Link>
       <p style={style.croppedText} className="truncate my-2">
         {name}

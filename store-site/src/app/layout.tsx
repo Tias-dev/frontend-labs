@@ -5,6 +5,7 @@ import StoreProvider from "@/store/provider";
 import { Header } from "@/components/Header";
 import Footer from "@/components/Footer";
 import Background from "@/components/Background";
+import { Suspense } from "react";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,10 +23,12 @@ export const metadata: Metadata = {
 };
 
 const Body = (children: React.ReactNode) => (
-  <body className="relative min-h-screen flex flex-col">
+  <body className="relative min-h-[2000px] flex flex-col">
     <Header />
-    <div className="mx-auto min-h-[200vh]">{children}</div>
-    <Background />
+    {children}
+    <Suspense>
+      <Background />
+    </Suspense>
     <Footer />
   </body>
 );
