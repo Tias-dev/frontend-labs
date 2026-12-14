@@ -1,10 +1,11 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 
 const Logo = () => {
   return (
     <Link href="/">
-      <img src="/Logo.png" />
+      <Image src="/Logo.png" alt="Logo" />
     </Link>
   );
 };

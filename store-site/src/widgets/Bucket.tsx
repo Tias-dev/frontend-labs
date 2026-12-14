@@ -1,6 +1,7 @@
 "use client";
 import { useAppSelector } from "@/store/hooks";
 import { selectAllItems } from "@/store/reducers/bucket";
+import Image from "next/image";
 import Link from "next/link";
 
 export const Bucket = () => {
@@ -19,7 +20,7 @@ export const Bucket = () => {
             <div className="bg-blue-500 text-white px-1 rounded-xl">!</div>
           )}
         </div>
-        <img src="/Cart.png" width={32} />
+        <Image src="/Cart.png" width={32} alt="Cart" />
       </Link>
     </div>
   );

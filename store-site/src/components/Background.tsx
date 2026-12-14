@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 
 const Background = () => {
@@ -8,19 +9,19 @@ const Background = () => {
       key={0}
       className="absolute inset-0 -z-10 pointer-events-none overflow-hidden"
     >
-      <img src="/bg6.png" alt="" className="absolute right-0 top-0" />
+      <Image src="/bg6.png" alt="" className="absolute right-0 top-0" />
     </div>,
     <div
       key={1}
       className="absolute inset-0 -z-10 pointer-events-none overflow-hidden"
     >
-      <img src="/bg5.png" alt="" className="absolute left-0 bottom-0" />
+      <Image src="/bg5.png" alt="" className="absolute left-0 bottom-0" />
     </div>,
     <div
       key={2}
       className="absolute inset-0 -z-10 pointer-events-none overflow-hidden"
     >
-      <img src="/bg1.png" alt="" className="absolute bottom-0 right-0" />
+      <Image src="/bg1.png" alt="" className="absolute bottom-0 right-0" />
     </div>,
   ];
 
@@ -30,7 +31,7 @@ const Background = () => {
         key={imgs.length}
         className="absolute inset-0 -z-10 pointer-events-none overflow-hidden"
       >
-        <img src="/bg2.png" alt="" className="absolute right-0 top-100" />
+        <Image src="/bg2.png" alt="" className="absolute right-0 top-100" />
       </div>,
     );
     imgs.push(
@@ -38,7 +39,7 @@ const Background = () => {
         key={imgs.length}
         className="absolute inset-0 -z-10 pointer-events-none overflow-hidden"
       >
-        <img src="/bg4.png" alt="" className="absolute left-0 top-100" />
+        <Image src="/bg4.png" alt="" className="absolute left-0 top-100" />
       </div>,
     );
   } else {
@@ -47,7 +48,7 @@ const Background = () => {
         key={imgs.length}
         className="absolute inset-0 -z-10 pointer-events-none overflow-hidden"
       >
-        <img src="/bg7.png" alt="" className="absolute left-0 top-220" />
+        <Image src="/bg7.png" alt="" className="absolute left-0 top-220" />
       </div>,
     );
   }

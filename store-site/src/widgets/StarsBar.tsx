@@ -19,7 +19,9 @@ const StarBar = ({
     if (!isConst) {
       const n = value < i + 1 ? i + 1 : i;
       setValue(n);
-      setValueOut && setValueOut(n);
+      if (setValueOut) {
+        setValueOut(n);
+      }
     }
   };
 

@@ -7,7 +7,7 @@ import { useAppDispatch, useAppStore } from "@/store/hooks";
 import { hydrateBucket } from "@/store/reducers/bucket";
 import { hydrateOrders } from "@/store/reducers/ordersHistory";
 
-export default ({ children }: { children: React.ReactNode }) => {
+const Body = ({ children }: { children: React.ReactNode }) => {
   const dispatch = useAppDispatch();
   const store = useAppStore();
 
@@ -28,7 +28,7 @@ export default ({ children }: { children: React.ReactNode }) => {
     });
 
     return unsubscribe;
-  }, []);
+  }, [dispatch, store]);
 
   return (
     <body className="relative min-h-[2000px] flex flex-col">
@@ -41,3 +41,5 @@ export default ({ children }: { children: React.ReactNode }) => {
     </body>
   );
 };
+
+export default Body;

@@ -21,11 +21,10 @@ export const RemovableItemBatch = ({ items }: ItemBatchProps) => {
   const dispatch = useAppDispatch();
 
   const itemWidgets = items.map((item: Item, i: number) => {
-    const onDeleteClick: React.ComponentProps<"button">["onClick"] = async (
-      _,
-    ) => {
-      dispatch(removeOneItem(item.id));
-    };
+    const onDeleteClick: React.ComponentProps<"button">["onClick"] =
+      async () => {
+        dispatch(removeOneItem(item.id));
+      };
 
     return (
       <div key={i} className="px-10">

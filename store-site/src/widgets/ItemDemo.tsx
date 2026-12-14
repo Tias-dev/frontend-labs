@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import StarBar from "./StarsBar";
+import Image from "next/image";
 import { addItem } from "@/store/reducers/bucket";
 import { useAppDispatch } from "@/store/hooks";
 import style from "@/style";
@@ -13,14 +14,14 @@ const ItemDemo = ({ props }: { props: Item }) => {
   const { id, name, price, icon_url, item_url } = props;
   console.log("Trying to diplay item demo:", props);
   const dispatch = useAppDispatch();
-  const onClick: React.ComponentProps<"button">["onClick"] = async (_) => {
+  const onClick: React.ComponentProps<"button">["onClick"] = async () => {
     dispatch(addItem(id));
   };
   return (
     <div className="px-2 py-3 hover:bg-gray-100 active:bg-gray-500 rounded-xl">
       <Link href={item_url} className="m-5">
         {
-          <img
+          <Image
             src={
               (icon_url !== undefined && icon_url) || "/lego_placeholder.png"
             }
@@ -45,7 +46,7 @@ const ItemDemo = ({ props }: { props: Item }) => {
           </div>
         </div>
         <button onClick={onClick}>
-          <img src="/add cart.png" className="size-12" />
+          <Image src="/add cart.png" className="size-12" alt="add to cart" />
         </button>
       </div>
     </div>

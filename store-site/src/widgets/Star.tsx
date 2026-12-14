@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import Image from "next/image";
 
 const Star = ({
   initValue,
@@ -13,11 +14,11 @@ const Star = ({
   const scale_ = scale === undefined ? 100 : scale;
   const state = initValue;
   const star = state ? (
-    <img className={`scale-${scale_}`} src="/StarOn.png" />
+    <Image className={`scale-${scale_}`} src="/StarOn.png" alt="star set" />
   ) : (
-    <img className={`scale-${scale_}`} src="/StarOff.png" />
+    <Image className={`scale-${scale_}`} src="/StarOff.png" alt="star unset" />
   );
-  const onStarClick: React.ComponentProps<"button">["onClick"] = async (e) => {
+  const onStarClick: React.ComponentProps<"button">["onClick"] = async () => {
     if (onClick !== undefined) {
       onClick();
     }

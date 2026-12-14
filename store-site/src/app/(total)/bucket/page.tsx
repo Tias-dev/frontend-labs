@@ -5,16 +5,16 @@ import { Item } from "@/data/Item";
 import { GetItemById } from "@/logic/items";
 import { useAppSelector } from "@/store/hooks";
 import { selectAllItems } from "@/store/reducers/bucket";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 const BucketPage = () => {
   const items_amount = useAppSelector(selectAllItems);
   const item_ids = Object.keys(items_amount).map((value) => Number(value));
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
 
   const itemsData: Item[] = item_ids
     .map((id) => GetItemById(id))

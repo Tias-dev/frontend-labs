@@ -4,6 +4,7 @@ import { addItem } from "@/store/reducers/bucket";
 import style from "@/style";
 import { plainFont, titleFont } from "@/style/fonts";
 import Star from "@/widgets/Star";
+import Image from "next/image";
 import React from "react";
 
 export type ItemInfoProps = {
@@ -21,7 +22,7 @@ const ItemInfo = ({
 }) => {
   const { name, price, photoUrl } = itemProps;
   const dispatch = useAppDispatch();
-  const onClick: React.ComponentProps<"button">["onClick"] = async (_) => {
+  const onClick: React.ComponentProps<"button">["onClick"] = async () => {
     console.log("Adding ", name, " to a cart");
     dispatch(addItem(id));
   };
@@ -29,7 +30,7 @@ const ItemInfo = ({
   return (
     <div className="my-5">
       <div className="flex justify-center gap-5 mb-5">
-        <img
+        <Image
           src={photoUrl === undefined ? "/file.svg" : photoUrl}
           alt={name}
           className="rounded-xl max-w-[300px]"
@@ -55,7 +56,7 @@ const ItemInfo = ({
             onClick={onClick}
             className="hover:opacity-50 active:opacity-30"
           >
-            <img src="/Add to cart.png" />
+            <Image src="/Add to cart.png" alt="add to cart" />
           </button>
         </div>
       </div>

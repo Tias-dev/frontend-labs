@@ -1,13 +1,13 @@
 "use client";
 import { OrderItem } from "@/store/reducers/ordersHistory";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 export const HistoryList = ({ items }: { items: OrderItem[] }) => {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
 
   if (!mounted) {
     return null;

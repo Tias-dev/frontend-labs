@@ -11,7 +11,7 @@ const BucketPlane = ({ itemsData }: { itemsData: Item[] }) => {
   const orderPrice = itemsData.reduce((acc, item) => acc + item.price, 0);
   const dispatch = useAppDispatch();
 
-  const onBuyClick: React.ComponentProps<"button">["onClick"] = async (_) => {
+  const onBuyClick: React.ComponentProps<"button">["onClick"] = async () => {
     alert(
       `С карты вашей мамы было успешно списано ${orderPrice} $ на покупку странных штук`,
     );

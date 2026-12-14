@@ -12,17 +12,23 @@
     src = fs.toSource {
       root = ./.;
       fileset = fs.unions [
-        ./index.html
         ./public
         ./package-lock.json
         ./package.json
         ./src
-        ./tsconfig.json
+        ./eslint.config.mjs
+        ./next-env.d.ts
+        ./next.config.ts
       ];
     };
+    installPhase = ''
+      runHook preInstall
+      mkdir -p $out
+      cp -r out/* $out/
+      runHook postInstall
+    '';
   };
 in
   runCommand "store-site" {} ''
-    mkdir -p $out
-    cp -r ${npmPackage}/lib/node_modules/store-site/dist/* $out/
+    ls -la ${npmPackage}
   ''

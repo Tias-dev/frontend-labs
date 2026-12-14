@@ -1,8 +1,7 @@
 "use client";
 import { Item } from "@/data/Item";
 import { GetAllItems } from "@/logic/items";
-import { useAppSelector } from "@/store/hooks";
-import { selectAllItems } from "@/store/reducers/bucket";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 
@@ -26,6 +25,7 @@ export function searchBestMatch(items: Item[], query: string): Item[] {
 
     return 0; // No match
   };
+
   return items
     .map((item) => ({ item, score: getScore(item.name) }))
     .filter(({ score }) => score > 0)
@@ -38,7 +38,7 @@ const SearchBar = () => {
   const router = useRouter();
   const [items, setItems] = useState([] as Item[]);
 
-  const onClick: React.ComponentProps<"button">["onClick"] = async (_) => {
+  const onClick: React.ComponentProps<"button">["onClick"] = async () => {
     if (items.length == 0) {
       alert("Введите что-нибудь в запрос или уберите лишние детали");
       return;
@@ -75,7 +75,7 @@ const SearchBar = () => {
         )}
       </div>
       <button onClick={onClick} className="p-2 hover:bg-gray-300 rounded-sm">
-        <img src="/Search.png" width={32} />
+        <Image src="/Search.png" width={32} alt="Search button" />
       </button>
     </div>
   );
