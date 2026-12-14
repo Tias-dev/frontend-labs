@@ -3,59 +3,83 @@
     "id": 101,
     "name": "LEGO Star Wars Millennium Falcon",
     "price": 169.99,
-    "icon_url": "/lego_1.jpg"
+    "icon_url": "/lego_1.jpg",
+    "theme": "Star wars",
+    "producter": "Lego Inc",
+    "tax": 0.1,
+    "rate": 3,
+    "year": 2024,
+    "stored_amount": 10
   },
   {
     "id": 102,
     "name": "LEGO Technic Porsche GT3 RS",
+    "year": 2024,
+    "rate": 2,
     "price": 299.99,
     "icon_url": "/lego_2.jpg"
   },
   {
     "id": 103,
     "name": "LEGO Icons Bonsai Tree",
+    "rate": 4,
     "price": 49.99,
+    "year": 2024,
     "icon_url": "/lego_3.jpg"
   },
   {
     "id": 104,
+    "year": 2024,
+    "rate": 3,
     "name": "LEGO Harry Potter Hogwarts Castle",
     "price": 469.99,
     "icon_url": "/lego_4.jpg"
   },
   {
     "id": 105,
+    "year": 2024,
     "name": "LEGO Ideas Typewriter",
+    "rate": 3,
     "price": 249.99
   },
   {
     "id": 106,
+    "year": 2024,
     "name": "LEGO Architecture Statue of Liberty",
     "price": 119.99,
-    "icon_url": "/lego_5.jpg"
+    "icon_url": "/lego_5.jpg",
+    "rate": 1
   },
   {
     "id": 107,
+    "rate": 5,
     "name": "LEGO City Police Station",
+    "year": 2024,
     "price": 99.99,
     "icon_url": "/lego_6.jpg"
   },
   {
     "id": 108,
     "name": "LEGO Marvel Infinity Gauntlet",
+    "rate": 4,
     "price": 79.99,
+    "year": 2024,
     "icon_url": "/lego_7.jpg"
   },
   {
     "id": 109,
     "name": "LEGO Creator 3in1 Medieval Castle",
+    "rate": 5,
     "price": 99.99,
+    "year": 2024,
     "icon_url": "/lego_8.jpg"
   },
   {
     "id": 110,
     "name": "LEGO Speed Champions Ferrari F40",
     "price": 26.99,
+    "year": 2024,
+    "rate": 2,
     "icon_url": "/lego_9.jpg"
   }
 ]

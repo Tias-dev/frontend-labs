@@ -19,7 +19,7 @@ export const HistoryList = ({ items }: { items: OrderItem[] }) => {
     >
       <p>Дата: {item.date}</p>
       <p>Кол-во предметов: {item.items_amount}</p>
-      <p>Стоимость: {item.total_price}</p>
+      <p>Стоимость: {item.total_price} ₽</p>
     </div>
   ));
   return <div>{item_elements}</div>;

@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 
 export const Bucket = () => {
-  console.log("Items: ", useAppSelector(selectAllItems));
   const bucketSize = Object.values(useAppSelector(selectAllItems)).reduce(
     (acc, cur) => acc + cur,
     0,

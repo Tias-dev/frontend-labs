@@ -4,20 +4,24 @@ import ItemDemo from "./ItemDemo";
 import { Item } from "@/data/Item";
 import { useAppDispatch } from "@/store/hooks";
 import { removeOneItem } from "@/store/reducers/bucket";
+import { useSearchParams } from "next/navigation";
+import { ApplyFilters, ParseFilterParams } from "@/logic/filters";
+import { ApplySorters, ParseSortParams } from "@/logic/sorters";
 
-export type ItemBatchProps = {
-  items: Item[];
-};
+const ItemBatch = ({ items }: { items: Item[] }) => {
+  const searchParams = useSearchParams();
+  const filters = ParseFilterParams(searchParams);
+  const sorters = ParseSortParams(searchParams);
 
-const ItemBatch = ({ items }: ItemBatchProps) => {
-  const itemWidgets = items.map((item: Item, i: number) => (
-    <ItemDemo key={i} props={item} />
-  ));
+  const itemWidgets = ApplySorters(ApplyFilters(items, filters), sorters).map(
+    (item: Item, i: number) => <ItemDemo key={i} props={item} />,
+  );
+  console.log("Applied filters!");
 
   return <div className="p-5 grid grid-cols-3 gap-5">{itemWidgets}</div>;
 };
 
-export const RemovableItemBatch = ({ items }: ItemBatchProps) => {
+export const RemovableItemBatch = ({ items }: { items: Item[] }) => {
   const dispatch = useAppDispatch();
 
   const itemWidgets = items.map((item: Item, i: number) => {

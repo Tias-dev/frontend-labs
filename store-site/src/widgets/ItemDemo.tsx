@@ -7,18 +7,23 @@ import { useAppDispatch } from "@/store/hooks";
 import style from "@/style";
 import { titleFont } from "@/style/fonts";
 import { Item } from "@/data/Item";
+import Cost from "./Cost";
 
 export type ItemDemoWrapper = typeof ItemDemo;
 
 const ItemDemo = ({ props }: { props: Item }) => {
-  const { id, name, price, icon_url, item_url } = props;
-  console.log("Trying to diplay item demo:", props);
+  const { id, name, icon_url, item_url } = props;
   const dispatch = useAppDispatch();
   const onClick: React.ComponentProps<"button">["onClick"] = async () => {
     dispatch(addItem(id));
   };
   return (
-    <div className="px-2 py-3 hover:bg-gray-100 active:bg-gray-500 rounded-xl">
+    <div className="relative px-2 py-3 hover:bg-gray-100 active:bg-gray-500 rounded-xl">
+      {props.tax != 0 && (
+        <div className="absolute top-0 right-0 bg-red-500 text-yellow-300">
+          {Math.trunc(props.tax * 100)} % OFF
+        </div>
+      )}
       <Link href={item_url} className="m-5">
         {
           <Image
@@ -38,24 +43,28 @@ const ItemDemo = ({ props }: { props: Item }) => {
       <div className="flex justify-between w-full">
         <div>
           <p className={`my-2 ${titleFont.className} font-xl text-[#090D16]`}>
-            <span style={style.shadowedText}>{price} р</span>
+            <span style={style.shadowedText}>
+              <Cost item={props} />
+            </span>
           </p>
           <div className="flex gap-2">
-            <StarBar maxStars={5} initValue={3} isConst={true} />·
+            <StarBar maxStars={5} initValue={props.rate} isConst={true} />·
             <p style={style.shadowedText} className="text-blue-300">
-              {0}
+              Склад: {props.stored_amount}
             </p>
           </div>
         </div>
-        <button onClick={onClick}>
-          <Image
-            width={72}
-            height={72}
-            src="/add cart.png"
-            className="size-12"
-            alt="add to cart"
-          />
-        </button>
+        {props.stored_amount > 0 && (
+          <button onClick={onClick}>
+            <Image
+              width={72}
+              height={72}
+              src="/add cart.png"
+              className="size-12"
+              alt="add to cart"
+            />
+          </button>
+        )}
       </div>
     </div>
   );
