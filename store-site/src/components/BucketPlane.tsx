@@ -1,16 +1,30 @@
 "use client";
+import { Item } from "@/data/Item";
+import { useAppDispatch } from "@/store/hooks";
+import { clearBucket } from "@/store/reducers/bucket";
+import { addOrder } from "@/store/reducers/ordersHistory";
 import Button from "@/widgets/Button";
-import { ItemDemoProps } from "@/widgets/ItemDemo";
 import { RemovableItemBatch } from "@/widgets/ItemsScrollPage";
 import React from "react";
 
-const BucketPlane = ({ itemsData }: { itemsData: ItemDemoProps[] }) => {
+const BucketPlane = ({ itemsData }: { itemsData: Item[] }) => {
   const orderPrice = itemsData.reduce((acc, item) => acc + item.price, 0);
+  const dispatch = useAppDispatch();
 
   const onBuyClick: React.ComponentProps<"button">["onClick"] = async (_) => {
     alert(
       `С карты вашей мамы было успешно списано ${orderPrice} $ на покупку странных штук`,
     );
+    dispatch(
+      addOrder({
+        order: {
+          date: Date(),
+          items_amount: itemsData.length,
+          total_price: orderPrice,
+        },
+      }),
+    );
+    dispatch(clearBucket());
   };
 
   return (

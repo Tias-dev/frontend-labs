@@ -1,24 +1,61 @@
 [
   {
-    "id": 0,
-    "name": "lego big",
-    "icon_url": "/Logo.png",
-    "price": 100
+    "id": 101,
+    "name": "LEGO Star Wars Millennium Falcon",
+    "price": 169.99,
+    "icon_url": "/lego_1.jpg"
   },
   {
-    "id": 1,
-    "name": "lego big",
-    "price": 100
+    "id": 102,
+    "name": "LEGO Technic Porsche GT3 RS",
+    "price": 299.99,
+    "icon_url": "/lego_2.jpg"
   },
   {
-    "id": 2,
-    "name": "lego big",
-    "icon_url": "/Logo.png",
-    "price": 100
+    "id": 103,
+    "name": "LEGO Icons Bonsai Tree",
+    "price": 49.99,
+    "icon_url": "/lego_3.jpg"
   },
   {
-    "id": 3,
-    "name": "lego big",
-    "price": 100
+    "id": 104,
+    "name": "LEGO Harry Potter Hogwarts Castle",
+    "price": 469.99,
+    "icon_url": "/lego_4.jpg"
+  },
+  {
+    "id": 105,
+    "name": "LEGO Ideas Typewriter",
+    "price": 249.99
+  },
+  {
+    "id": 106,
+    "name": "LEGO Architecture Statue of Liberty",
+    "price": 119.99,
+    "icon_url": "/lego_5.jpg"
+  },
+  {
+    "id": 107,
+    "name": "LEGO City Police Station",
+    "price": 99.99,
+    "icon_url": "/lego_6.jpg"
+  },
+  {
+    "id": 108,
+    "name": "LEGO Marvel Infinity Gauntlet",
+    "price": 79.99,
+    "icon_url": "/lego_7.jpg"
+  },
+  {
+    "id": 109,
+    "name": "LEGO Creator 3in1 Medieval Castle",
+    "price": 99.99,
+    "icon_url": "/lego_8.jpg"
+  },
+  {
+    "id": 110,
+    "name": "LEGO Speed Champions Ferrari F40",
+    "price": 26.99,
+    "icon_url": "/lego_9.jpg"
   }
 ]

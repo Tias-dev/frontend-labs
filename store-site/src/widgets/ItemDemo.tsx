@@ -2,36 +2,28 @@ import React from "react";
 import Link from "next/link";
 import StarBar from "./StarsBar";
 import { addItem } from "@/store/reducers/bucket";
-import { AddItemToUserBucket } from "@/logic/bucket";
 import { useAppDispatch } from "@/store/hooks";
 import style from "@/style";
 import { titleFont } from "@/style/fonts";
-
-export type ItemDemoProps = {
-  name: string;
-  price: number;
-  photoUrl?: string;
-  itemUrl: string;
-  height?: number;
-  addToCartButton?: boolean;
-};
+import { Item } from "@/data/Item";
 
 export type ItemDemoWrapper = typeof ItemDemo;
 
-const ItemDemo = (props: ItemDemoProps) => {
-  const { name, price, photoUrl, itemUrl, addToCartButton } = props;
+const ItemDemo = ({ props }: { props: Item }) => {
+  const { id, name, price, icon_url, item_url } = props;
+  console.log("Trying to diplay item demo:", props);
   const dispatch = useAppDispatch();
   const onClick: React.ComponentProps<"button">["onClick"] = async (_) => {
-    const id = Number(itemUrl.split("/")[2]);
     dispatch(addItem(id));
-    AddItemToUserBucket(id);
   };
   return (
     <div className="px-2 py-3 hover:bg-gray-100 active:bg-gray-500 rounded-xl">
-      <Link href={itemUrl} className="m-5">
+      <Link href={item_url} className="m-5">
         {
           <img
-            src={(photoUrl !== undefined && photoUrl) || "/file.svg"}
+            src={
+              (icon_url !== undefined && icon_url) || "/lego_placeholder.png"
+            }
             alt={name}
             className="mx-auto size-54"
           />
@@ -52,11 +44,9 @@ const ItemDemo = (props: ItemDemoProps) => {
             </p>
           </div>
         </div>
-        {addToCartButton && (
-          <button onClick={onClick}>
-            <img src="/add cart.png" className="size-12" />
-          </button>
-        )}
+        <button onClick={onClick}>
+          <img src="/add cart.png" className="size-12" />
+        </button>
       </div>
     </div>
   );

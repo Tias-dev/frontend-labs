@@ -1,4 +1,4 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { RootState } from "../store";
 
 export interface OrderItem {
@@ -11,23 +11,7 @@ interface HistoryState {
 }
 
 const initialHistory: HistoryState = {
-  history: [
-    {
-      date: "dummy item",
-      items_amount: 100,
-      total_price: 10000,
-    },
-    {
-      date: "dummy item",
-      items_amount: 100,
-      total_price: 10000,
-    },
-    {
-      date: "dummy item",
-      items_amount: 100,
-      total_price: 10000,
-    },
-  ],
+  history: [],
 };
 
 export const historySlice = createSlice({
@@ -40,10 +24,13 @@ export const historySlice = createSlice({
     ) => {
       state.history.push(action.payload.order);
     },
+    hydrateOrders: (_, action: PayloadAction<HistoryState>) => {
+      return action.payload;
+    },
   },
 });
 
-export const { addOrder } = historySlice.actions;
+export const { addOrder, hydrateOrders } = historySlice.actions;
 
 export const selectOrders = (state: RootState) => state.historyReducer.history;
 

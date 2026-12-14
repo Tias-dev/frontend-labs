@@ -1,4 +1,4 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { RootState } from "../store";
 
 interface BucketState {
@@ -36,10 +36,22 @@ export const bucketSlice = createSlice({
     removeItem: (state, action: { type: string; payload: number }) => {
       delete state.items[action.payload];
     },
+    clearBucket: (state) => {
+      state.items = {};
+    },
+    hydrateBucket: (_, action: PayloadAction<BucketState>) => {
+      return action.payload;
+    },
   },
 });
 
-export const { addItem, removeOneItem, removeItem } = bucketSlice.actions;
+export const {
+  addItem,
+  removeOneItem,
+  removeItem,
+  clearBucket,
+  hydrateBucket,
+} = bucketSlice.actions;
 
 export const selectAllItems = (state: RootState) => state.bucketReducer.items;
 export const selectItem = (state: RootState, item_id: number) =>
