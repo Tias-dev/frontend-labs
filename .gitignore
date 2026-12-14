@@ -28,3 +28,4 @@ dist-ssr
 result
 .pre-commit-config.yaml
 temp-site
+AGENTS.md

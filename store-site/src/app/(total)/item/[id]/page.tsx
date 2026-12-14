@@ -1,4 +1,4 @@
-import ItemInfo, { ItemInfoProps } from "@/components/ItemInfo";
+import ItemInfo from "@/components/ItemInfo";
 import { GetAllItems, GetItemById } from "@/logic/items";
 import { Suspense } from "react";
 
@@ -25,13 +25,7 @@ const RenderItemPage = async ({
     );
   }
 
-  const item: ItemInfoProps = {
-    name: itemData.name,
-    price: itemData.price,
-    photoUrl: itemData.icon_url === undefined ? "/file.svg" : itemData.icon_url,
-  };
-
-  return <ItemInfo id={id} itemProps={item} />;
+  return <ItemInfo id={id} itemProps={itemData} />;
 };
 
 const ItemPage = async ({ params }: { params: Promise<{ id: number }> }) => {

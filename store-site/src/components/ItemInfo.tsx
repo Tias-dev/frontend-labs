@@ -1,4 +1,5 @@
 "use client";
+import { Item } from "@/data/Item";
 import { useAppDispatch } from "@/store/hooks";
 import { addItem } from "@/store/reducers/bucket";
 import style from "@/style";
@@ -7,23 +8,11 @@ import Star from "@/widgets/Star";
 import Image from "next/image";
 import React from "react";
 
-export type ItemInfoProps = {
-  name: string;
-  price: number;
-  photoUrl?: string;
-};
-
-const ItemInfo = ({
-  id,
-  itemProps,
-}: {
-  id: number;
-  itemProps: ItemInfoProps;
-}) => {
-  const { name, price, photoUrl } = itemProps;
+const ItemInfo = ({ id, itemProps }: { id: number; itemProps: Item }) => {
+  const { name, price, icon_url } = itemProps;
+  console.log("item props:", itemProps);
   const dispatch = useAppDispatch();
   const onClick: React.ComponentProps<"button">["onClick"] = async () => {
-    console.log("Adding ", name, " to a cart");
     dispatch(addItem(id));
   };
 
@@ -31,9 +20,11 @@ const ItemInfo = ({
     <div className="my-5">
       <div className="flex justify-center gap-5 mb-5">
         <Image
-          src={photoUrl === undefined ? "/file.svg" : photoUrl}
+          src={icon_url === undefined ? "/lego_placeholder.png" : icon_url}
+          width={0}
+          height={0}
           alt={name}
-          className="rounded-xl max-w-[300px]"
+          className="rounded-xl w-auto h-auto"
         />
         <div className="grid grid-cols-1 gap-5">
           <div
@@ -50,13 +41,19 @@ const ItemInfo = ({
             style={style.blueStroked}
             className={`${titleFont.className} text-white text-[36pt]`}
           >
-            {price}$
+            {price}р
           </p>
           <button
             onClick={onClick}
             className="hover:opacity-50 active:opacity-30"
           >
-            <Image src="/Add to cart.png" alt="add to cart" />
+            <Image
+              width={0}
+              height={0}
+              className="w-auto h-auto"
+              src="/Add to cart.png"
+              alt="add to cart"
+            />
           </button>
         </div>
       </div>

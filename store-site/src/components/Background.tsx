@@ -12,10 +12,9 @@ const Background = () => {
       <Image
         width={0}
         height={0}
-        style={{ width: "auto", height: "auto" }}
         src="/bg6.png"
         alt=""
-        className="absolute right-0 top-0"
+        className="absolute right-0 top-0 w-auto h-auto"
       />
     </div>,
     <div
@@ -25,10 +24,9 @@ const Background = () => {
       <Image
         width={0}
         height={0}
-        style={{ width: "auto", height: "auto" }}
         src="/bg5.png"
         alt=""
-        className="absolute left-0 bottom-0"
+        className="absolute left-0 bottom-0 w-auto h-auto"
       />
     </div>,
     <div
@@ -38,10 +36,9 @@ const Background = () => {
       <Image
         width={0}
         height={0}
-        style={{ width: "auto", height: "auto" }}
         src="/bg1.png"
         alt=""
-        className="absolute bottom-0 right-0"
+        className="absolute bottom-0 right-0 w-auto h-auto"
       />
     </div>,
   ];
@@ -55,10 +52,9 @@ const Background = () => {
         <Image
           width={0}
           height={0}
-          style={{ width: "auto", height: "auto" }}
           src="/bg2.png"
           alt=""
-          className="absolute right-0 top-100"
+          className="absolute right-0 top-100 w-auto h-auto"
         />
       </div>,
     );
@@ -70,10 +66,9 @@ const Background = () => {
         <Image
           width={0}
           height={0}
-          style={{ width: "auto", height: "auto" }}
           src="/bg4.png"
           alt=""
-          className="absolute left-0 top-100"
+          className="absolute left-0 top-100 w-auto h-auto"
         />
       </div>,
     );
@@ -86,10 +81,9 @@ const Background = () => {
         <Image
           width={0}
           height={0}
-          style={{ width: "auto", height: "auto" }}
           src="/bg7.png"
           alt=""
-          className="absolute left-0 top-220"
+          className="absolute left-0 top-220 w-auto h-auto"
         />
       </div>,
     );

@@ -31,7 +31,7 @@ const BucketPlane = ({ itemsData }: { itemsData: Item[] }) => {
     <div className="w-full p-10 my-10">
       <div className="p-10 flex justify-center">
         <div>
-          <p>Стоимость заказа: {orderPrice} $</p>
+          <p>Стоимость заказа: {orderPrice} р</p>
           <div className="flex justify-center">
             <Button
               text={"Оформить заказ"}

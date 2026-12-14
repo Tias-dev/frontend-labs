@@ -38,7 +38,7 @@ const ItemDemo = ({ props }: { props: Item }) => {
       <div className="flex justify-between w-full">
         <div>
           <p className={`my-2 ${titleFont.className} font-xl text-[#090D16]`}>
-            <span style={style.shadowedText}>{price} $</span>
+            <span style={style.shadowedText}>{price} р</span>
           </p>
           <div className="flex gap-2">
             <StarBar maxStars={5} initValue={3} isConst={true} />·
