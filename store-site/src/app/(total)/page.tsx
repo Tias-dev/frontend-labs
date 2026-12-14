@@ -8,7 +8,13 @@ export default function Home() {
   const items: Item[] = GetAllItems();
   return (
     <div className="items-center justify-items-center py-10">
-      <Image alt="Brands" src="/Brands.png" className="my-5 w-full" />
+      <Image
+        width={1920}
+        height={156}
+        alt="Brands"
+        src="/Brands.png"
+        className="my-5 w-full"
+      />
       <div className="mb-30">
         <ItemBatch items={items} />
       </div>

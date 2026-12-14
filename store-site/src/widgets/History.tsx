@@ -10,6 +10,7 @@ export const History = () => {
         <Image
           src="/history.svg"
           width={32}
+          height={32}
           alt="history"
           className="light:invert light:opacity-50"
         />

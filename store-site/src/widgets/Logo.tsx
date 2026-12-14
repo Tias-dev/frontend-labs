@@ -5,7 +5,7 @@ import Link from "next/link";
 const Logo = () => {
   return (
     <Link href="/">
-      <Image src="/Logo.png" alt="Logo" />
+      <Image width={381} height={162} src="/Logo.png" alt="Logo" />
     </Link>
   );
 };

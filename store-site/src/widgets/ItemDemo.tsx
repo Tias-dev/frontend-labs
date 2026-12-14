@@ -22,6 +22,8 @@ const ItemDemo = ({ props }: { props: Item }) => {
       <Link href={item_url} className="m-5">
         {
           <Image
+            width={0}
+            height={0}
             src={
               (icon_url !== undefined && icon_url) || "/lego_placeholder.png"
             }
@@ -46,7 +48,13 @@ const ItemDemo = ({ props }: { props: Item }) => {
           </div>
         </div>
         <button onClick={onClick}>
-          <Image src="/add cart.png" className="size-12" alt="add to cart" />
+          <Image
+            width={72}
+            height={72}
+            src="/add cart.png"
+            className="size-12"
+            alt="add to cart"
+          />
         </button>
       </div>
     </div>

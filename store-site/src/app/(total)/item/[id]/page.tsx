@@ -1,6 +1,14 @@
 import ItemInfo, { ItemInfoProps } from "@/components/ItemInfo";
-import { GetItemById } from "@/logic/items";
+import { GetAllItems, GetItemById } from "@/logic/items";
 import { Suspense } from "react";
+
+export function generateStaticParams() {
+  const items = GetAllItems();
+
+  return items.map((item) => ({
+    id: String(item.id),
+  }));
+}
 
 const RenderItemPage = async ({
   params,

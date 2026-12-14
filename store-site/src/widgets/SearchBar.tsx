@@ -75,7 +75,7 @@ const SearchBar = () => {
         )}
       </div>
       <button onClick={onClick} className="p-2 hover:bg-gray-300 rounded-sm">
-        <Image src="/Search.png" width={32} alt="Search button" />
+        <Image src="/Search.png" width={32} height={32} alt="Search button" />
       </button>
     </div>
   );

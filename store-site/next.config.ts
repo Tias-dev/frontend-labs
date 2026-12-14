@@ -4,8 +4,11 @@ const nextConfig: NextConfig = {
   /* config options here */
   agentRules: false,
   output: "export",
-  cacheComponents: true,
-  partialPrefetching: true,
+  images: {
+    unoptimized: true,
+  },
+  cacheComponents: false,
+  partialPrefetching: false,
   turbopack: {
     rules: {
       "*.css": {

@@ -14,9 +14,21 @@ const Star = ({
   const scale_ = scale === undefined ? 100 : scale;
   const state = initValue;
   const star = state ? (
-    <Image className={`scale-${scale_}`} src="/StarOn.png" alt="star set" />
+    <Image
+      width={24}
+      height={24}
+      className={`scale-${scale_}`}
+      src="/StarOn.png"
+      alt="star set"
+    />
   ) : (
-    <Image className={`scale-${scale_}`} src="/StarOff.png" alt="star unset" />
+    <Image
+      width={24}
+      height={24}
+      className={`scale-${scale_}`}
+      src="/StarOff.png"
+      alt="star unset"
+    />
   );
   const onStarClick: React.ComponentProps<"button">["onClick"] = async () => {
     if (onClick !== undefined) {

@@ -43,6 +43,7 @@
         packages = {
           simple-site = pkgs.callPackage ./simple-site {};
           dashboard-site = pkgs.callPackage ./dashboard-site {};
+          store-site = pkgs.callPackage ./store-site {};
         };
         devShells = {
           default = inputs.devenv.lib.mkShell {

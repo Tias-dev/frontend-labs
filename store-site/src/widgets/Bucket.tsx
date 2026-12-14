@@ -20,7 +20,7 @@ export const Bucket = () => {
             <div className="bg-blue-500 text-white px-1 rounded-xl">!</div>
           )}
         </div>
-        <Image src="/Cart.png" width={32} alt="Cart" />
+        <Image src="/Cart.png" width={32} height={32} alt="Cart" />
       </Link>
     </div>
   );

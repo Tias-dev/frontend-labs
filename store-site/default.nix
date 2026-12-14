@@ -1,14 +1,14 @@
 {
   lib,
   buildNpmPackage,
-  runCommand,
   ...
 }: let
   fs = lib.fileset;
   npmPackage = buildNpmPackage {
     pname = "store-site";
     version = "1.0.0";
-    npmDepsHash = "";
+    npmDepsHash = "sha256-c9/LKmLOtELuogRYlajLuWIHkasKe8xhvmN1bBVSCis=";
+    npmFlags = ["--legacy-peer-deps"];
     src = fs.toSource {
       root = ./.;
       fileset = fs.unions [
@@ -17,8 +17,8 @@
         ./package.json
         ./src
         ./eslint.config.mjs
-        ./next-env.d.ts
         ./next.config.ts
+        ./tsconfig.json
       ];
     };
     installPhase = ''
@@ -29,6 +29,4 @@
     '';
   };
 in
-  runCommand "store-site" {} ''
-    ls -la ${npmPackage}
-  ''
+  npmPackage
