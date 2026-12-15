@@ -18,7 +18,7 @@ const ItemInfo = ({ id, itemProps }: { id: number; itemProps: Item }) => {
 
   return (
     <div className="my-5">
-      <div className="flex justify-center gap-5 mb-5">
+      <div className="flex flex-col lg:flex-row justify-center gap-5 mb-5">
         <Image
           src={icon_url === undefined ? "/lego_placeholder.png" : icon_url}
           width={0}
@@ -39,9 +39,12 @@ const ItemInfo = ({ id, itemProps }: { id: number; itemProps: Item }) => {
           </div>
           <p
             style={style.blueStroked}
-            className={`${titleFont.className} text-white text-[36pt]`}
+            className={`text-[36pt] ${titleFont.className} ${itemProps.stored_amount == 0 ? "text-gray-500 line-through" : "text-white "}`}
           >
             <Cost item={itemProps} />
+          </p>
+          <p className="text-[36pt]">
+            {itemProps.stored_amount == 0 && <p>Нет в наличии</p>}
           </p>
           {itemProps.tax != 0 && (
             <p className="text-small color-gray-300">

@@ -1,5 +1,4 @@
 "use client";
-import { useState } from "react";
 import Star from "./Star";
 
 const StarBar = ({
@@ -15,7 +14,6 @@ const StarBar = ({
     const starState = i < initValue;
     stars.push(<Star key={i} initValue={starState} />);
   }
-  console.log("Stars updated");
 
   return <div className="flex">{stars}</div>;
 };

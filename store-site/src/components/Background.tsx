@@ -19,7 +19,7 @@ const Background = () => {
     </div>,
     <div
       key={1}
-      className="absolute inset-0 -z-10 pointer-events-none overflow-hidden"
+      className="absolute hidden md:block inset-0 -z-10 pointer-events-none overflow-hidden"
     >
       <Image
         width={0}
@@ -47,7 +47,7 @@ const Background = () => {
     imgs.push(
       <div
         key={imgs.length}
-        className="absolute inset-0 -z-10 pointer-events-none overflow-hidden"
+        className="absolute hidden md:block inset-0 -z-10 pointer-events-none overflow-hidden"
       >
         <Image
           width={0}

@@ -1,7 +1,7 @@
 const Footer = () => {
   return (
     <div className="absolute bottom-0 w-full">
-      <footer className="p-6 dark:bg-gray-100 w-[60%] mx-auto rounded-xl flex justify-between">
+      <footer className="p-6 dark:bg-gray-100 w-[60%] mx-auto rounded-xl flex flex-col lg:flex-row justify-center text-center lg:justify-between">
         <p>Команда: Боевые пчёлки</p>
         <p>Почта: У пчел нет почты</p>
         <p>

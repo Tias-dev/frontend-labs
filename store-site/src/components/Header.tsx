@@ -11,11 +11,13 @@ export const Header = () => {
       <div className="flex justify-center">
         <Logo />
       </div>
-      <div className="mx-auto items-center flex justify-end gap-3 my-2">
+      <div className="mx-auto items-center flex flex-col lg:flex-row justify-end gap-3 my-2">
         <SearchBar />
         <SearchOptions />
-        <Bucket />
-        <History />
+        <div className="flex flex-row">
+          <Bucket />
+          <History />
+        </div>
       </div>
       <hr />
     </div>

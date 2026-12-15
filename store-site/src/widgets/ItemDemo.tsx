@@ -17,7 +17,7 @@ const ItemDemo = ({ props }: { props: Item }) => {
     dispatch(addItem(props.id));
   };
   return (
-    <div className="relative px-2 py-3 hover:bg-gray-100 active:bg-gray-500 rounded-xl">
+    <div className="relative px-2 py-3 bg-gray-300 hover:bg-gray-100 active:bg-gray-500 rounded-xl">
       {props.tax != 0 && (
         <div className="absolute top-0 right-0 bg-red-500 text-yellow-300">
           {Math.trunc(props.tax * 100)} % OFF
@@ -43,9 +43,15 @@ const ItemDemo = ({ props }: { props: Item }) => {
       <div className="flex justify-between w-full">
         <div>
           <p className={`my-2 ${titleFont.className} font-xl text-[#090D16]`}>
-            <span style={style.shadowedText}>
+            <span
+              style={style.shadowedText}
+              className={
+                props.stored_amount == 0 ? "text-gray-500 line-through" : ""
+              }
+            >
               <Cost item={props} />
             </span>
+            {props.stored_amount == 0 && <p>Нет в наличии</p>}
           </p>
           <div className="flex gap-2">
             <StarBar maxStars={5} initValue={props.rate} isConst={true} />·

@@ -2,7 +2,6 @@
 import Image from "next/image";
 
 const Star = ({ initValue, scale }: { initValue: boolean; scale?: number }) => {
-  console.log("Star", initValue);
   const scale_ = scale === undefined ? 100 : scale;
   const state = initValue;
   const star = state ? (

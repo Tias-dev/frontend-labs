@@ -1,7 +1,6 @@
 import { GetAllItems } from "@/logic/items";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useRouter } from "next/navigation";
-import { initScriptLoader } from "next/script";
 import React, { useCallback } from "react";
 
 const Filters = () => {
@@ -28,7 +27,6 @@ const Filters = () => {
           } else {
             params.set("filter-producter", e.target.value);
           }
-          console.log(params.get("filter-producter"));
         })(),
       watchers,
     );
@@ -172,62 +170,77 @@ const Filters = () => {
 
   return (
     <div className="grid grid-cols-1">
-      <div className="flex">
+      <div className="grid grid-cols-2 justify-between">
         Производитель:{" "}
         <select
+          className="text-center overflow-hidden border"
           defaultValue={init_producter ? init_producter : ""}
           onChange={(e) => onProducterChange(e)}
         >
           {producter_select_elements}
         </select>
       </div>
-      <div className="flex">
+      <div className="grid grid-cols-2 justify-between">
         Год:{" "}
-        <input
-          placeholder="От"
-          defaultValue={init_year[0]}
-          onChange={(e) => onYearFromChange(e)}
-        />{" "}
-        <input
-          placeholder="До"
-          defaultValue={init_year[1]}
-          onChange={(e) => onYearToChange(e)}
-        />
+        <div className="border">
+          <input
+            className="text-center"
+            placeholder="От"
+            defaultValue={init_year[0]}
+            onChange={(e) => onYearFromChange(e)}
+          />{" "}
+          <input
+            className="text-center"
+            placeholder="До"
+            defaultValue={init_year[1]}
+            onChange={(e) => onYearToChange(e)}
+          />
+        </div>
       </div>
-      <div className="flex">
+      <div className="grid grid-cols-2 justify-between">
         Только в наличии:{" "}
         <input
+          className="text-center overflow-hidden border"
           type="checkbox"
           defaultChecked={init_exists}
           onChange={(e) => onCheckExistToggle(e)}
         />
       </div>
-      <div className="flex">
+      <div className="grid grid-cols-2 justify-between">
         Рейтинг:{" "}
         <input
+          className="text-center overflow-hidden border"
           type="number"
           defaultValue={init_rate ? Number(init_rate) : ""}
           onChange={(e) => onRateChange(e)}
         />
       </div>
-      <div className="flex">
+      <div className="grid grid-cols-2 justify-between">
         Тематика:{" "}
-        <select defaultValue={init_theme} onChange={(e) => onThemeChange(e)}>
+        <select
+          className="text-center overflow-hidden border"
+          defaultValue={init_theme}
+          onChange={(e) => onThemeChange(e)}
+        >
           {theme_select_elements}
         </select>
       </div>
-      <div className="flex">
+      <div className="grid grid-cols-2 justify-between">
         Цена:{" "}
-        <input
-          placeholder="От"
-          defaultValue={init_price[0]}
-          onChange={(e) => onPriceFromChange(e)}
-        />{" "}
-        <input
-          placeholder="До"
-          defaultValue={init_price[1]}
-          onChange={(e) => onPriceToChange(e)}
-        />
+        <div className="border">
+          <input
+            className="text-center"
+            placeholder="От"
+            defaultValue={init_price[0]}
+            onChange={(e) => onPriceFromChange(e)}
+          />{" "}
+          <input
+            className="text-center"
+            placeholder="До"
+            defaultValue={init_price[1]}
+            onChange={(e) => onPriceToChange(e)}
+          />
+        </div>
       </div>
     </div>
   );

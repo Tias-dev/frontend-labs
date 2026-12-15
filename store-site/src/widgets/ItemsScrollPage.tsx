@@ -16,12 +16,12 @@ const ItemBatch = ({ items }: { items: Item[] }) => {
   const itemWidgets = ApplySorters(ApplyFilters(items, filters), sorters).map(
     (item: Item, i: number) => <ItemDemo key={i} props={item} />,
   );
-  console.log(
-    "CurrentItems(After filters):",
-    ApplySorters(ApplyFilters(items, filters), sorters),
-  );
 
-  return <div className="p-5 grid grid-cols-3 gap-5">{itemWidgets}</div>;
+  return (
+    <div className="p-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {itemWidgets}
+    </div>
+  );
 };
 
 export const RemovableItemBatch = ({ items }: { items: Item[] }) => {

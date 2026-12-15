@@ -21,13 +21,13 @@ export const ParseSortParams: (
         GetScoreByQuery(rhs.producter, value.toLowerCase());
     }
     if (key == "sorter-year") {
-      comparer = (lhs, rhs) => lhs.year < rhs.year;
+      comparer = (lhs, rhs) => lhs.year <= rhs.year;
     }
     if (key == "sorter-rate") {
-      comparer = (lhs, rhs) => lhs.rate < rhs.rate;
+      comparer = (lhs, rhs) => lhs.rate <= rhs.rate;
     }
     if (key == "sorter-price") {
-      comparer = (lhs, rhs) => lhs.price < rhs.price;
+      comparer = (lhs, rhs) => lhs.price <= rhs.price;
     }
     if (comparer == null) {
       return;

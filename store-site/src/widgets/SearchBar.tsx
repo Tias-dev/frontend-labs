@@ -38,7 +38,7 @@ const SearchBar = () => {
   );
 
   return (
-    <div className="flex items-center w-[60%] justify-center">
+    <div className="flex flex-col md:flex-row items-center w-[60%] justify-center">
       <div className="relative">
         <input
           className="bg-white border me-3 p-2 h-[20] rounded-md ms-1 text-xl"
@@ -52,7 +52,6 @@ const SearchBar = () => {
         <select
           onChange={(e) => {
             setCriteria(e.target.value);
-            console.log("Criteria changed to:", e.target.value);
           }}
         >
           <option value="name">Название</option>

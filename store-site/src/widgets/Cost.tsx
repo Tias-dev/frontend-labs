@@ -1,9 +1,6 @@
 import { Item } from "@/data/Item";
 
 const Cost = ({ item }: { item: Item }) => {
-  if (item.stored_amount == 0) {
-    return "Нет в наличии";
-  }
   const values = [];
   const amount = item.price;
   const negative = amount < 0;
