@@ -21,8 +21,7 @@ const ItemBatch = ({ items }: { items: Item[] }) => {
   );
 
   const resetFilters = () => {
-    router.push(pathname);
-    window.location.reload();
+    window.location.href = pathname;
   };
 
   if (itemWidgets.length == 0) {
