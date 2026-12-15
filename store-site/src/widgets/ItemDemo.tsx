@@ -12,10 +12,9 @@ import Cost from "./Cost";
 export type ItemDemoWrapper = typeof ItemDemo;
 
 const ItemDemo = ({ props }: { props: Item }) => {
-  const { id, name, icon_url, item_url } = props;
   const dispatch = useAppDispatch();
   const onClick: React.ComponentProps<"button">["onClick"] = async () => {
-    dispatch(addItem(id));
+    dispatch(addItem(props.id));
   };
   return (
     <div className="relative px-2 py-3 hover:bg-gray-100 active:bg-gray-500 rounded-xl">
@@ -24,21 +23,22 @@ const ItemDemo = ({ props }: { props: Item }) => {
           {Math.trunc(props.tax * 100)} % OFF
         </div>
       )}
-      <Link href={item_url} className="m-5">
+      <Link href={props.item_url} className="m-5">
         {
           <Image
             width={0}
             height={0}
             src={
-              (icon_url !== undefined && icon_url) || "/lego_placeholder.png"
+              (props.icon_url !== undefined && props.icon_url) ||
+              "/lego_placeholder.png"
             }
-            alt={name}
+            alt={props.name}
             className="mx-auto size-54"
           />
         }
       </Link>
       <p style={style.croppedText} className="truncate my-2">
-        {name}
+        {props.name}
       </p>
       <div className="flex justify-between w-full">
         <div>

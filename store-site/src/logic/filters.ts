@@ -35,7 +35,7 @@ export const ParseFilterParams: (
       filters.push((item) => item.stored_amount > 0);
     }
     if (key == "filter-rate") {
-      filters.push((item) => item.rate > Number(value));
+      filters.push((item) => item.rate >= Number(value));
     }
     if (key == "filter-theme") {
       filters.push((item) => item.theme == value);
@@ -44,10 +44,14 @@ export const ParseFilterParams: (
       const [price_from, price_to] = value
         .split("-")
         .map((value) => (value == "" ? -1 : Number(value)));
-      filters.push(
-        (item) =>
-          item.price >= price_from && (item.price <= price_to || price_to < 0),
-      );
+      filters.push((item) => {
+        const price = item.tax > 0 ? (1 - item.tax) * item.price : item.price;
+        return (
+          item.stored_amount > 0 &&
+          price >= price_from &&
+          (price <= price_to || price_to < 0)
+        );
+      });
     }
   });
   return filters;
