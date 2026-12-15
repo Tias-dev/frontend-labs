@@ -7,13 +7,11 @@ import { removeOneItem } from "@/store/reducers/bucket";
 import { usePathname, useSearchParams } from "next/navigation";
 import { ApplyFilters, ParseFilterParams } from "@/logic/filters";
 import { ApplySorters, ParseSortParams } from "@/logic/sorters";
-import { useRouter } from "next/navigation";
 
 const ItemBatch = ({ items }: { items: Item[] }) => {
   const searchParams = useSearchParams();
   const filters = ParseFilterParams(searchParams);
   const sorters = ParseSortParams(searchParams);
-  const router = useRouter();
   const pathname = usePathname();
 
   const itemWidgets = ApplySorters(ApplyFilters(items, filters), sorters).map(
