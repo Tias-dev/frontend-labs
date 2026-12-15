@@ -9,14 +9,16 @@ const Filters = () => {
 
   const router = useRouter();
   const pathname = usePathname();
-  const watchers = [searchParams, router, pathname];
-  const paramsChanger = (func: (params: URLSearchParams) => void) => {
-    const newSearchParams = new URLSearchParams(searchParams.toString());
-    return () => {
-      func(newSearchParams);
-      router.push(`${pathname}?${newSearchParams.toString()}`);
-    };
-  };
+  const paramsChanger = useCallback(
+    (func: (params: URLSearchParams) => void) => {
+      const newSearchParams = new URLSearchParams(searchParams.toString());
+      return () => {
+        func(newSearchParams);
+        router.push(`${pathname}?${newSearchParams.toString()}`);
+      };
+    },
+    [searchParams, router, pathname],
+  );
 
   const onProducterChange: React.ComponentProps<"select">["onChange"] =
     useCallback(
@@ -28,16 +30,14 @@ const Filters = () => {
             params.set("filter-producter", e.target.value);
           }
         })(),
-      watchers,
+      [paramsChanger],
     );
 
   const onYearFromChange: React.ComponentProps<"input">["onChange"] =
     useCallback(
       (e: React.ChangeEvent<HTMLInputElement>) =>
         paramsChanger((params) => {
-          const [_, oldEnd] = (params.get("filter-producter") ?? "-").split(
-            "-",
-          );
+          const oldEnd = (params.get("filter-producter") ?? "-").split("-")[1];
           if (e.target.value.length == 0) {
             if (oldEnd.length == 0) {
               params.delete("filter-year");
@@ -48,15 +48,13 @@ const Filters = () => {
             params.set("filter-year", `${e.target.value}-${oldEnd}`);
           }
         })(),
-      watchers,
+      [paramsChanger],
     );
 
   const onYearToChange: React.ComponentProps<"input">["onChange"] = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) =>
       paramsChanger((params) => {
-        const [oldStart, _] = (params.get("filter-producter") ?? "-").split(
-          "-",
-        );
+        const oldStart = (params.get("filter-producter") ?? "-").split("-")[0];
         if (e.target.value.length == 0) {
           if (oldStart.length == 0) {
             params.delete("filter-year");
@@ -67,7 +65,7 @@ const Filters = () => {
           params.set("filter-year", `${oldStart}-${e.target.value}`);
         }
       })(),
-    watchers,
+    [paramsChanger],
   );
 
   const onCheckExistToggle: React.ComponentProps<"input">["onChange"] =
@@ -80,7 +78,7 @@ const Filters = () => {
             params.delete("filter-exist");
           }
         })(),
-      watchers,
+      [paramsChanger],
     );
 
   const onRateChange: React.ComponentProps<"input">["onChange"] = useCallback(
@@ -92,7 +90,7 @@ const Filters = () => {
           params.set("filter-rate", e.target.value);
         }
       })(),
-    watchers,
+    [paramsChanger],
   );
 
   const onThemeChange: React.ComponentProps<"select">["onChange"] = useCallback(
@@ -104,14 +102,14 @@ const Filters = () => {
           params.set("filter-theme", e.target.value);
         }
       })(),
-    watchers,
+    [paramsChanger],
   );
 
   const onPriceFromChange: React.ComponentProps<"input">["onChange"] =
     useCallback(
       (e: React.ChangeEvent<HTMLInputElement>) =>
         paramsChanger((params) => {
-          const [_, oldEnd] = (params.get("filter-price") ?? "-").split("-");
+          const oldEnd = (params.get("filter-price") ?? "-").split("-")[1];
           if (e.target.value.length == 0) {
             if (oldEnd.length == 0) {
               params.delete("filter-price");
@@ -122,14 +120,14 @@ const Filters = () => {
             params.set("filter-price", `${e.target.value}-${oldEnd}`);
           }
         })(),
-      watchers,
+      [paramsChanger],
     );
 
   const onPriceToChange: React.ComponentProps<"input">["onChange"] =
     useCallback(
       (e: React.ChangeEvent<HTMLInputElement>) =>
         paramsChanger((params) => {
-          const [oldStart, _] = (params.get("filter-price") ?? "-").split("-");
+          const oldStart = (params.get("filter-price") ?? "-").split("-")[0];
 
           if (e.target.value.length == 0) {
             if (oldStart.length == 0) {
@@ -141,7 +139,7 @@ const Filters = () => {
             params.set("filter-price", `${oldStart}-${e.target.value}`);
           }
         })(),
-      watchers,
+      [paramsChanger],
     );
 
   const producter_select_elements = Array.from([

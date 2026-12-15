@@ -3,6 +3,7 @@ import { Item } from "@/data/Item";
 import { GetAllItems } from "@/logic/items";
 import ItemBatch from "@/widgets/ItemsScrollPage";
 import Image from "next/image";
+import { Suspense } from "react";
 
 export default function Home() {
   const items: Item[] = GetAllItems();
@@ -16,7 +17,9 @@ export default function Home() {
         className="my-5 w-full"
       />
       <div className="mb-30">
-        <ItemBatch items={items} />
+        <Suspense>
+          <ItemBatch items={items} />
+        </Suspense>
       </div>
     </div>
   );

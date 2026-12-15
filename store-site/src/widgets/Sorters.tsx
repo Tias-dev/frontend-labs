@@ -7,14 +7,16 @@ const Sorters = () => {
 
   const router = useRouter();
   const pathname = usePathname();
-  const watchers = [searchParams, router, pathname];
-  const paramsChanger = (func: (params: URLSearchParams) => void) => {
-    const newSearchParams = new URLSearchParams(searchParams.toString());
-    return () => {
-      func(newSearchParams);
-      router.push(`${pathname}?${newSearchParams.toString()}`);
-    };
-  };
+  const paramsChanger = useCallback(
+    (func: (params: URLSearchParams) => void) => {
+      const newSearchParams = new URLSearchParams(searchParams.toString());
+      return () => {
+        func(newSearchParams);
+        router.push(`${pathname}?${newSearchParams.toString()}`);
+      };
+    },
+    [searchParams, router, pathname],
+  );
 
   const onYearChange: React.ComponentProps<"select">["onChange"] = useCallback(
     (e: React.ChangeEvent<HTMLSelectElement>) =>
@@ -25,7 +27,7 @@ const Sorters = () => {
           params.set("sorter-year", e.target.value);
         }
       })(),
-    watchers,
+    [paramsChanger],
   );
 
   const onRateChange: React.ComponentProps<"select">["onChange"] = useCallback(
@@ -37,7 +39,7 @@ const Sorters = () => {
           params.set("sorter-rate", e.target.value);
         }
       })(),
-    watchers,
+    [paramsChanger],
   );
 
   const onPriceChange: React.ComponentProps<"select">["onChange"] = useCallback(
@@ -49,7 +51,7 @@ const Sorters = () => {
           params.set("sorter-price", e.target.value);
         }
       })(),
-    watchers,
+    [paramsChanger],
   );
 
   const init_year = searchParams.get("sorter-year") ?? "";
