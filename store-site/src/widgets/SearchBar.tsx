@@ -8,7 +8,10 @@ const SearchBar = () => {
   const router = useRouter();
   const initial_name_search = searchParams.get("filter-name");
   const initial_producter_search = searchParams.get("filter-producter");
-  const initialCriteria = initial_name_search != null ? "name" : "producter";
+  const initialCriteria =
+    initial_name_search != null || initial_producter_search == null
+      ? "name"
+      : "producter";
   const [criteria, setCriteria] = useState(initialCriteria);
 
   const onChange: React.ComponentProps<"input">["onChange"] = useCallback(

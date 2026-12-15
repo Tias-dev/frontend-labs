@@ -37,7 +37,7 @@ const Filters = () => {
     useCallback(
       (e: React.ChangeEvent<HTMLInputElement>) =>
         paramsChanger((params) => {
-          const oldEnd = (params.get("filter-producter") ?? "-").split("-")[1];
+          const oldEnd = (params.get("filter-year") ?? "-").split("-")[1];
           if (e.target.value.length == 0) {
             if (oldEnd.length == 0) {
               params.delete("filter-year");
@@ -54,7 +54,7 @@ const Filters = () => {
   const onYearToChange: React.ComponentProps<"input">["onChange"] = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) =>
       paramsChanger((params) => {
-        const oldStart = (params.get("filter-producter") ?? "-").split("-")[0];
+        const oldStart = (params.get("filter-year") ?? "-").split("-")[0];
         if (e.target.value.length == 0) {
           if (oldStart.length == 0) {
             params.delete("filter-year");
