@@ -51,8 +51,8 @@ const ItemDemo = ({ props }: { props: Item }) => {
             >
               <Cost item={props} />
             </span>
-            {props.stored_amount == 0 && <p>Нет в наличии</p>}
           </p>
+          {props.stored_amount == 0 && <p>Нет в наличии</p>}
           <div className="flex gap-2">
             <StarBar maxStars={5} initValue={props.rate} isConst={true} />·
             <p style={style.shadowedText} className="text-blue-300">

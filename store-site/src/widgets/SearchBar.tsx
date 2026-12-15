@@ -3,10 +3,13 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import React, { useCallback, useState } from "react";
 
 const SearchBar = () => {
-  const [criteria, setCriteria] = useState("name");
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const router = useRouter();
+  const initial_name_search = searchParams.get("filter-name");
+  const initial_producter_search = searchParams.get("filter-producter");
+  const initialCriteria = initial_name_search != null ? "name" : "producter";
+  const [criteria, setCriteria] = useState(initialCriteria);
 
   const onChange: React.ComponentProps<"input">["onChange"] = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -41,6 +44,11 @@ const SearchBar = () => {
     <div className="flex flex-col md:flex-row items-center w-[60%] justify-center">
       <div className="relative">
         <input
+          defaultValue={
+            criteria == "name"
+              ? (initial_name_search ?? "")
+              : (initial_producter_search ?? "")
+          }
           className="bg-white border me-3 p-2 h-[20] rounded-md ms-1 text-xl"
           type="text"
           placeholder="Поисковичок"
@@ -50,6 +58,7 @@ const SearchBar = () => {
       <div>
         Поиск по:{" "}
         <select
+          defaultValue={criteria}
           onChange={(e) => {
             setCriteria(e.target.value);
           }}
