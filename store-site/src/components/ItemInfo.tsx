@@ -20,7 +20,7 @@ const ItemInfo = ({ id, itemProps }: { id: number; itemProps: Item }) => {
     <div className="my-5">
       <div className="flex flex-col lg:flex-row justify-center gap-5 mb-5">
         <Image
-          src={icon_url === undefined ? "/lego_placeholder.png" : icon_url}
+          src={icon_url === null ? "/lego_placeholder.png" : icon_url}
           width={0}
           height={0}
           alt={name}

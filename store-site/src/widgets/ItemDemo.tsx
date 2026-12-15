@@ -29,7 +29,7 @@ const ItemDemo = ({ props }: { props: Item }) => {
             width={0}
             height={0}
             src={
-              (props.icon_url !== undefined && props.icon_url) ||
+              (props.icon_url !== null && props.icon_url) ||
               "/lego_placeholder.png"
             }
             alt={props.name}

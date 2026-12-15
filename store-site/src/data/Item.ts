@@ -9,5 +9,5 @@ export interface Item {
   year: number;
   stored_amount: number;
   item_url: string;
-  icon_url: string | undefined;
+  icon_url: string | null;
 }
